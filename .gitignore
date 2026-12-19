@@ -7,3 +7,7 @@ __pycache__/
 .coverage
 .pytest_cache/
 *.pt
+mlflow.db
+mlflow.db-*
+mlartifacts/
+checkpoints/
