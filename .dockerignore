@@ -1,0 +1,13 @@
+.git
+.dvc
+.venv
+__pycache__
+*.pyc
+.env
+.coverage
+.pytest_cache
+.ruff_cache
+mlartifacts
+mlflow.db*
+checkpoints
+loop.trace.json
