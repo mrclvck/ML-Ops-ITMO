@@ -41,18 +41,22 @@ def make_loaders(batch_size=64, seed=42):
     return train_loader, test_loader
 
 
-def train(epochs=60, lr=0.01, hidden=32, seed=42, batch_size=64):
+def train(epochs=60, lr=0.01, hidden=32, seed=42, batch_size=64, on_epoch=None):
     torch.manual_seed(seed)
     train_loader, test_loader = make_loaders(batch_size, seed)
     model = build_model(hidden)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss()
-    for _ in range(epochs):
+    for epoch in range(epochs):
+        total_loss = 0.0
         for x, y in train_loader:
             optimizer.zero_grad()
             loss = criterion(model(x), y)
             loss.backward()
             optimizer.step()
+            total_loss += loss.item() * len(y)
+        if on_epoch is not None:
+            on_epoch(epoch, total_loss / len(train_loader.dataset))
 
     model.eval()
     correct = 0
