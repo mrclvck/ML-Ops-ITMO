@@ -3,14 +3,29 @@ name = "ml-ops"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
-    "gdown>=6.4.2",
     "beautifulsoup4>=4.15.0",
+    "gdown>=6.4.2",
     "httpx>=0.28.1",
     "pandas>=3.0.6",
+    "scikit-learn>=1.10.0",
+    "torch>=2.16.0",
 ]
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.1",
     "ty>=0.0.89",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts"]
+pythonpath = ["scripts"]
+addopts = "--strict-markers"
+markers = [
+    "unit: тестирование отдельных компонентов",
+    "smoke: проверка работоспособности модели",
+    "integration: тестирование взаимодействия компонентов",
+    "e2e: тестирование полного пайплайна",
 ]
