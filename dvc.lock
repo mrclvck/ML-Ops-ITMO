@@ -16,3 +16,76 @@ stages:
       hash: md5
       md5: cf17d0e15c7ed035ba8c9afd07bf6db6
       size: 9
+  digits_prepare:
+    cmd: python scripts/prepare_digits.py
+    deps:
+    - path: scripts/prepare_digits.py
+      hash: md5
+      md5: 05e27aa34294f04c25a882adf69934b0
+      size: 701
+    params:
+      params.yaml:
+        prepare:
+          seed: 42
+          test_size: 0.2
+    outs:
+    - path: data/digits/test.npz
+      hash: md5
+      md5: 6385516454a153dd340a035575447cce
+      size: 14515
+    - path: data/digits/train.npz
+      hash: md5
+      md5: 75c970647f9cea94a7d225b645f20acd
+      size: 55949
+  digits_train:
+    cmd: python scripts/train_digits.py
+    deps:
+    - path: data/digits/train.npz
+      hash: md5
+      md5: 75c970647f9cea94a7d225b645f20acd
+      size: 55949
+    - path: scripts/model.py
+      hash: md5
+      md5: cbdaed5705af40c2e8aea3081e062882
+      size: 2839
+    - path: scripts/train_digits.py
+      hash: md5
+      md5: 2a5f04459c1873c52da277b731fa2886
+      size: 1633
+    params:
+      params.yaml:
+        train:
+          hidden: 32
+          lr: 0.01
+          epochs: 10
+          batch_size: 64
+          seed: 42
+    outs:
+    - path: models/digits/model.pt
+      hash: md5
+      md5: a43f03ed1ac9f335c3d33a20d64a411d
+      size: 11913
+  digits_evaluate:
+    cmd: python scripts/evaluate_digits.py
+    deps:
+    - path: data/digits/test.npz
+      hash: md5
+      md5: 6385516454a153dd340a035575447cce
+      size: 14515
+    - path: models/digits/model.pt
+      hash: md5
+      md5: a43f03ed1ac9f335c3d33a20d64a411d
+      size: 11913
+    - path: scripts/evaluate_digits.py
+      hash: md5
+      md5: 3556045884bb4c1543a66a2c2e43748c
+      size: 650
+    - path: scripts/model.py
+      hash: md5
+      md5: cbdaed5705af40c2e8aea3081e062882
+      size: 2839
+    outs:
+    - path: metrics/digits.json
+      hash: md5
+      md5: bb2bbdb0946a764d04a7445f2f1c8114
+      size: 37
