@@ -18,6 +18,9 @@ spec:
         - name: digits-api
           image: digits-api:hw8
           imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: digits-config
           ports:
             - containerPort: 8000
           readinessProbe:
