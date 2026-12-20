@@ -1,0 +1,19 @@
+replicaCount: 3
+image:
+  repository: digits-api
+  tag: hw8
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8000
+  targetPort: 8000
+healthPath: /health
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
